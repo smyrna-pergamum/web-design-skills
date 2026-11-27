@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "A library of web design skills for AI coding agents: each one teaches a complete visual style, with a reference site, screenshots and copy-ready components.",
-    "version": "1.7.0"
+    "version": "1.8.0"
   },
   "plugins": [
     {
@@ -159,6 +159,15 @@
       "strict": false,
       "skills": [
         "./skills/ticket-cube-language-school"
+      ]
+    },
+    {
+      "name": "paper-deck-product-tour",
+      "description": "Product websites told as a full-screen slide deck made of paper: one gesture per slide, light and colour slides, document pages flying in, real screenshots on sheets with a torn note, floating outline shapes, a typing AI bubble, a fan of phones and a book-cover download; a normal scrolling page on phones.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/paper-deck-product-tour"
       ]
     }
   ]
