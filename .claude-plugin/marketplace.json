@@ -171,6 +171,15 @@
       ]
     },
     {
+      "name": "constellation-velvet-academy",
+      "description": "Learning academies and training portals as constellation on black velvet: pure black or paper white, thin Inter, amber labels, violet pills, a turning sphere of tiny triangles, XP, levels, badges, a filterable course catalogue, course sheets, quizzes and a certificate.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/constellation-velvet-academy"
+      ]
+    },
+    {
       "name": "hud-radar-console",
       "description": "Security, monitoring and threat-intelligence product sites as a sci-fi HUD console: night navy, cyan instrument lines and one orange signal colour, chamfered panels, corner brackets, a radar whose sweep finds demo contacts and logs them, a simulated scan terminal, an explainable risk gauge and a tamper-and-verify evidence chain.",
       "source": "./",
