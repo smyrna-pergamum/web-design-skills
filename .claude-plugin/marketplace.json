@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "A library of web design skills for AI coding agents: each one teaches a complete visual style, with a reference site, screenshots and copy-ready components.",
-    "version": "1.8.0"
+    "version": "1.9.0"
   },
   "plugins": [
     {
@@ -168,6 +168,15 @@
       "strict": false,
       "skills": [
         "./skills/paper-deck-product-tour"
+      ]
+    },
+    {
+      "name": "hud-radar-console",
+      "description": "Security, monitoring and threat-intelligence product sites as a sci-fi HUD console: night navy, cyan instrument lines and one orange signal colour, chamfered panels, corner brackets, a radar whose sweep finds demo contacts and logs them, a simulated scan terminal, an explainable risk gauge and a tamper-and-verify evidence chain.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/hud-radar-console"
       ]
     }
   ]
