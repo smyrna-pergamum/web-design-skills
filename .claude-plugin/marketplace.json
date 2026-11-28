@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "A library of web design skills for AI coding agents: each one teaches a complete visual style, with a reference site, screenshots and copy-ready components.",
-    "version": "1.9.0"
+    "version": "1.10.0"
   },
   "plugins": [
     {
@@ -177,6 +177,15 @@
       "strict": false,
       "skills": [
         "./skills/hud-radar-console"
+      ]
+    },
+    {
+      "name": "sonar-serif-platform",
+      "description": "Developer-platform and security-product sites in a calm API-platform style with a sonar theme: night ground with blurred light streaks, serif headline, pill buttons, a cited-answer card, sticky sub-nav feature cards, hero pings that find contacts, a depth sounder and optional Web Audio sonar sound; colours taken from the product's UI.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/sonar-serif-platform"
       ]
     }
   ]
