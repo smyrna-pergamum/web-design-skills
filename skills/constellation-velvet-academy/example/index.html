@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen AI Literacy Academy — demo</title>
+<meta name="description" content="Template for a learning academy: short courses, quizzes, XP, badges and a certificate on black velvet with a triangle constellation. Fictional demo content.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M16 6l9 15H7z' fill='none' stroke='%23ffb829' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%238052ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#top" aria-label="Lumen Academy">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4l11 19H5z" stroke="#ffb829" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 12l5 9H11z" stroke="#8052ff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="18" r="1.6" fill="currentColor"/></svg>
+      <span><span class="brand-name">Lumen Academy</span><span class="brand-sub" data-i18n="brandSub">AI literacy academy</span></span>
+    </a>
+    <div class="top-actions">
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch theme" data-i18n-aria="themeToggle">
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" id="profile-btn" class="profile-chip" aria-haspopup="dialog" aria-label="Open profile" data-i18n-aria="profileAria">
+        <span class="avatar" id="avatar">G</span>
+        <span class="profile-meta"><b id="profile-name">Guest</b><small id="profile-level">Level 1</small></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="hero" id="top">
+    <div>
+      <span class="eyebrow" data-i18n="kicker">Learning programme · demo content</span>
+      <h1><span data-i18n="h1a">Use AI with</span><span data-i18n="h1b">a clear head</span><span class="amber" data-i18n="h1c">and a careful hand.</span></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalog" data-i18n="browse">Browse courses</a>
+        <button type="button" class="btn btn-ghost" id="hero-quiz" data-i18n="random">Random quiz</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b id="stat-count">10</b><span data-i18n="statCourses">Courses</span></div>
+        <div class="stat"><b id="stat-time">—</b><span data-i18n="statTime">Total time</span></div>
+        <div class="stat"><b id="stat-done">0</b><span data-i18n="statDone">Completed</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="constellation" aria-hidden="true"></canvas>
+      <div class="visual-caption"><span class="pulse-dot"></span><span data-i18n="caption">Many small signals · one clear picture</span></div>
+    </div>
+  </section>
+
+  <section class="player" aria-labelledby="hero-name">
+    <div>
+      <div class="player-head">
+        <span class="avatar avatar-xl" id="hero-avatar">G</span>
+        <div class="player-id">
+          <span class="eyebrow" data-i18n="progress">Your progress</span>
+          <h2 id="hero-name">Guest</h2>
+          <p id="hero-level">Level 1 · Curious</p>
+        </div>
+        <div class="streak" title="Streak"><span aria-hidden="true">✦</span><b id="streak-count">1</b><small data-i18n="days">days</small></div>
+      </div>
+      <div class="xp-line"><b id="xp-current">0 XP</b><span id="xp-next">/ 250 XP</span></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xp-track" aria-label="Level progress"><i id="xp-bar"></i></div>
+      <div class="player-stats">
+        <div><b id="pc-done">0</b><span data-i18n="pcCourses">Courses</span></div>
+        <div><b id="pc-quiz">0</b><span data-i18n="pcQuiz">Quizzes</span></div>
+        <div><b id="pc-badges">0</b><span data-i18n="pcBadges">Badges</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel-head"><h2 data-i18n="badges">Badges</h2><span class="panel-count" id="badges-count">0 / 8</span></div>
+      <div class="badge-strip" id="badge-strip"></div>
+    </div>
+  </section>
+
+  <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <div><span class="eyebrow" data-i18n="catalog">Catalogue</span><h2 id="catalog-title" data-i18n="catalogTitle">Build judgement, one short course at a time.</h2></div>
+      <p class="section-count" id="results" role="status" aria-live="polite"></p>
+    </div>
+    <div class="filters">
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" type="search" autocomplete="off" data-i18n-ph="search" data-i18n-aria="searchAria">
+          <span class="kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="toolbar">
+          <select id="duration" aria-label="Duration">
+            <option value="all" data-i18n="durAll">All durations</option>
+            <option value="short" data-i18n="durShort">Up to 12 min</option>
+            <option value="long" data-i18n="durLong">Over 12 min</option>
+          </select>
+          <select id="sort" aria-label="Sort">
+            <option value="rec" data-i18n="sortRec">Recommended</option>
+            <option value="short" data-i18n="sortShort">Shortest first</option>
+            <option value="xp" data-i18n="sortXp">Most XP</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-group"><span class="filter-label" data-i18n="topic">Topic</span><div class="chips" id="category-chips"></div></div>
+      <div class="filter-group"><span class="filter-label" data-i18n="levelLabel">Level</span><div class="chips" id="level-chips"></div></div>
+      <button type="button" class="clear-btn" id="clear-filters" hidden data-i18n="clear">Clear all filters</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="cert-cta" aria-labelledby="cert-cta-title">
+    <div><h2 id="cert-cta-title" data-i18n="certTitle">Certificate of completion</h2><p id="cert-status"></p></div>
+    <button type="button" class="btn btn-primary" id="cert-btn" disabled data-i18n="certOpen">View certificate</button>
+  </section>
+</main>
+
+<footer>
+  <b>Lumen Academy</b>
+  <span data-i18n="footer">Demo template with fictional content.</span>
+  <span data-i18n="footer2">Progress is stored in this browser only.</span>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="sheet">
+    <div class="sheet-cover" id="detail-cover"></div>
+    <div class="sheet-head">
+      <button type="button" class="close-x" data-close aria-label="Close" data-i18n-aria="close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+      <div class="sheet-badges" id="detail-badges"></div>
+      <h2 id="detail-title"></h2>
+      <p id="detail-summary"></p>
+    </div>
+    <div class="sheet-body">
+      <h3 data-i18n="content">Course content</h3>
+      <div id="detail-chapters"></div>
+      <div class="case"><h3 data-i18n="caseStudy">Case study</h3><p id="detail-case"></p></div>
+    </div>
+    <div class="sheet-foot">
+      <span class="meta" id="detail-meta"></span>
+      <div class="foot-actions">
+        <button type="button" class="btn btn-ghost" id="detail-quiz" data-i18n="startQuiz">Start quiz</button>
+        <button type="button" class="btn btn-primary" id="detail-toggle"></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="quiz" aria-labelledby="quiz-title">
+  <div class="sheet">
+    <div class="sheet-head quiz-head">
+      <button type="button" class="close-x" data-close aria-label="Close" data-i18n-aria="close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+      <div class="quiz-progress"><i id="quiz-bar"></i></div>
+      <div class="quiz-step" id="quiz-step"></div>
+      <h2 id="quiz-title"></h2>
+    </div>
+    <div class="sheet-body" id="quiz-body"></div>
+    <div class="sheet-foot" id="quiz-foot"></div>
+  </div>
+</dialog>
+
+<dialog id="profile-dialog" aria-labelledby="profile-title">
+  <form class="sheet" method="dialog" id="profile-form">
+    <div class="sheet-head">
+      <button type="button" class="close-x" data-close aria-label="Close" data-i18n-aria="close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+      <h2 id="profile-title" data-i18n="profileTitle">Your profile</h2>
+      <p data-i18n="profileHint">Progress is stored in this browser only.</p>
+    </div>
+    <div class="sheet-body">
+      <label class="field"><span data-i18n="profileName">Display name</span><input id="profile-input" type="text" maxlength="24" autocomplete="off" required pattern=".*\S.*"></label>
+      <button type="submit" class="btn btn-primary" data-i18n="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="certificate" aria-labelledby="cert-title">
+  <div class="sheet cert">
+    <canvas id="cert-constellation" aria-hidden="true"></canvas>
+    <button type="button" class="close-x" data-close aria-label="Close" data-i18n-aria="close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+    <span class="eyebrow">Lumen Academy</span>
+    <h2 id="cert-title" data-i18n="certTitle">Certificate of completion</h2>
+    <p data-i18n="certAwarded">Awarded to</p>
+    <div class="who" id="cert-name"></div>
+    <p data-i18n="certBody"></p>
+    <p style="margin-top:22px;font-size:12px" data-i18n="certNote">Demo certificate</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i>✦</i><span id="toast-text"></span></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
