@@ -196,6 +196,15 @@
       "skills": [
         "./skills/sonar-serif-platform"
       ]
+    },
+    {
+      "name": "reeded-glass-desktop",
+      "description": "Experimental Glass Morphism product sites for desktop apps, themes and wallpapers: a fixed WebGL backdrop plays a looping video through flowing reeded glass, a clear glass lens follows the pointer with colour fringes, scrolling frosts the glass, every section is a frosted pane with the real product, a rainbow-edged cursor and one lime action colour.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/reeded-glass-desktop"
+      ]
     }
   ]
 }
