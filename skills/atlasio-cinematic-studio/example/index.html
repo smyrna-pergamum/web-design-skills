@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Atlasio — Designing the future through creativity and technology. Atlasio is an imagined independent studio working at the intersection of strategy, design and technology.">
+<title>Atlasio — Beyond boundaries.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2309090B'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23C3FF38'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.pixabay.com">
+<link rel="preconnect" href="https://videos.pexels.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:ital,wght@0,500;1,500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:ital,wght@0,500;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090B;
+  --surface:#202024;
+  --surface-2:#151517;
+  --steel:#777777;
+  --ivory:#F4F3EF;
+  --accent:#C3FF38;
+  --line:rgba(244,243,239,.14);
+  --font-display:'Space Grotesk','Sora',sans-serif;
+  --font-accent:'Sora',serif;
+  --font-body:'Inter','Manrope',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ivory);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#09090B}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+img,svg{display:block;max-width:100%}
+
+/* ---------- Intro ---------- */
+.intro{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;opacity:1;transition:opacity 1.2s ease}
+.intro.done{opacity:0;visibility:hidden}
+.intro-mark{font-family:var(--font-display);font-size:clamp(56px,9vw,96px);font-weight:600;letter-spacing:-.08em;animation:mark 1s cubic-bezier(.22,.61,.36,1) both}
+.intro-mark span{color:var(--accent);font-style:normal}
+@keyframes mark{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- Header ---------- */
+.site-head{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 5%;border-bottom:1px solid transparent;transition:background .5s,border-color .5s}
+.site-head.scrolled{background:rgba(9,9,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(244,243,239,.08)}
+.logo{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-.06em}
+.logo span{color:var(--accent);font-style:normal}
+.site-nav{display:flex;gap:34px}
+.site-nav a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,243,239,.8);transition:color .3s}
+.site-nav a:hover{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#09090B;font-size:13px;font-weight:600;letter-spacing:.04em;padding:13px 22px;border-radius:100px;transition:transform .3s,background .3s;white-space:nowrap}
+.pill:hover{background:#d6ffb0;transform:translateY(-1px)}
+.burger{display:none;width:44px;height:44px;position:relative;z-index:120}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--ivory);transition:transform .35s,opacity .35s,top .35s}
+.burger span:nth-child(1){top:16px}
+.burger span:nth-child(2){top:22px}
+body.menu-open .burger span:nth-child(1){top:19px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){top:19px;transform:rotate(-45deg)}
+body.menu-open .site-nav{display:flex;position:fixed;inset:0;z-index:110;background:var(--bg);flex-direction:column;justify-content:center;gap:6px}
+body.menu-open .site-nav a{font-size:clamp(34px,9vw,52px);padding:10px 0}
+body.menu-open .site-nav a{color:var(--accent)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0b0d0c}
+.scene{position:absolute;inset:0;overflow:hidden;background:#0b0d0c}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
+.scene.active video{opacity:1}
+.scene:nth-child(1){background:linear-gradient(165deg,#241a12 0%,#171008 45%,#09090b 100%)}
+.scene:nth-child(2){background:linear-gradient(120deg,#111a15 0%,#0a100d 60%,#09090b)}
+.scene:nth-child(3){background:linear-gradient(180deg,#0c1318 0%,#09090b)}
+.scene:nth-child(4){background:linear-gradient(180deg,#10131c 0%,#09090b)}
+.scene:nth-child(5){background:linear-gradient(160deg,#0d140d 0%,#09090b)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,11,.78) 0%,rgba(9,9,11,.3) 42%,transparent 72%),linear-gradient(0deg,rgba(9,9,11,.85) 0%,transparent 38%)}
+.hero-content{position:relative;z-index:2;max-width:980px;width:100%;padding:0 6% calc(150px)}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-family:var(--font-display);font-size:clamp(60px,10.5vw,150px);font-weight:500;letter-spacing:-.08em;line-height:.92;margin:22px 0 28px}
+.hero h1 .line{display:block}
+.hero h1 em{font-family:var(--font-accent);font-style:italic;font-weight:500;font-size:1.04em;color:var(--accent);letter-spacing:-.03em;text-shadow:0 0 44px rgba(195,255,56,.35)}
+.hero p{max-width:460px;color:rgba(244,243,239,.88);font-size:clamp(16px,1.6vw,19px);margin-bottom:34px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-bottom{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:120px 5% 30px}
+.steps{display:flex;gap:12px}
+.steps button{width:46px;height:26px;position:relative;border-bottom:2px solid rgba(244,243,239,.25);color:var(--steel);font-size:11px;letter-spacing:.12em;padding-bottom:3px;transition:color .3s,border-color .3s}
+.steps button[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.hero-controls{display:flex;align-items:center;gap:12px}
+.ctl{border:1px solid rgba(244,243,239,.3);border-radius:100px;padding:11px 18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory);transition:border-color .3s,color .3s;font-family:var(--font-body)}
+.ctl:hover{border-color:var(--accent);color:var(--accent)}
+.sound-group{display:flex;align-items:center;gap:10px}
+#track{background:#121216;border:1px solid rgba(244,243,239,.25);color:var(--ivory);border-radius:100px;padding:11px 16px;font-size:12px;letter-spacing:.06em;font-family:var(--font-body);cursor:pointer}
+#track option{background:#121216;color:var(--ivory)}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--steel);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.scroll-cue .scroll-dot{width:1px;height:44px;background:rgba(244,243,239,.2);position:relative;overflow:hidden}
+.scroll-cue .scroll-dot::after{content:'';position:absolute;top:-40%;left:0;width:100%;height:40%;background:var(--accent);animation:scrollHint 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes scrollHint{0%{top:-40%}55%{top:110%}100%{top:110%}}
+
+/* ---------- Sections ---------- */
+.section{padding:120px 6% 30px;position:relative}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px}
+.section-head h2{font-family:var(--font-display);font-size:clamp(38px,6vw,88px);font-weight:500;letter-spacing:-.07em;line-height:.98;margin-top:18px}
+.section-head h2 em{font-family:var(--font-accent);font-style:italic;font-weight:500;color:var(--accent);letter-spacing:-.02em}
+.section-sub{max-width:340px;color:var(--steel);font-size:15px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.61,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- Manifesto ---------- */
+.manifesto{max-width:1150px}
+.manifesto-text{font-family:var(--font-display);font-size:clamp(26px,3.9vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.16}
+.manifesto-text em{font-family:var(--font-accent);font-style:italic;font-weight:500;color:var(--accent)}
+.manifesto-note{margin-top:40px;color:var(--steel);max-width:560px;font-size:15px;line-height:1.75}
+
+/* ---------- Films gallery ---------- */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.film{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:2px;background:#101310;display:block;width:100%;text-align:left;padding:0;border:0;cursor:pointer}
+.film:first-child{grid-column:1/-1;aspect-ratio:21/9}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.film::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,11,.88) 0%,rgba(9,9,11,.35) 30%,transparent 55%)}
+.film .info{position:absolute;left:22px;right:22px;bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.film small{display:block;color:var(--steel);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.film strong{font-family:var(--font-display);font-size:clamp(22px,3.2vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1.05;display:block;margin-top:8px}
+.film .play{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,243,239,.5);background:rgba(9,9,11,.35);display:grid;place-items:center;color:var(--ivory);transition:background .35s,border-color .35s,color .35s}
+.film .play svg{width:16px;height:16px}
+.film:hover .play{background:var(--accent);border-color:var(--accent);color:#09090B}
+.film:hover video{opacity:1}
+
+/* ---------- Modal ---------- */
+dialog{background:#0D0D11;border:1px solid rgba(244,243,239,.16);color:var(--ivory);width:min(950px,94vw);padding:18px;border-radius:4px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+#film-player{width:100%;max-height:70vh;background:#000;display:block;border-radius:2px}
+#film-title{font-family:var(--font-display);font-size:24px;font-weight:500;letter-spacing:-.03em;display:block;margin-bottom:14px}
+#film-missing{padding:30px 10px;color:var(--steel);font-size:14px;text-align:center}
+#film-missing a{color:var(--accent)}
+
+/* ---------- Expertise ---------- */
+.services{border-top:1px solid var(--line)}
+.service{display:grid;grid-template-columns:90px 1fr 1.2fr;gap:24px;align-items:center;padding:36px 0;border-bottom:1px solid var(--line);transition:background .4s}
+.service:hover{background:rgba(255,255,255,.03)}
+.service-num{font-family:var(--font-display);font-size:15px;color:var(--steel);letter-spacing:.12em}
+.service h3{font-family:var(--font-display);font-size:clamp(30px,4.6vw,62px);font-weight:500;letter-spacing:-.05em;line-height:1;transition:color .35s}
+.service p{color:rgba(244,243,239,.72);max-width:460px;font-size:15px;line-height:1.7}
+.service:hover h3{color:var(--accent)}
+
+/* ---------- Wide ---------- */
+.wide{position:relative;min-height:78vh;display:grid;place-items:center;overflow:hidden;text-align:center;background:#0d140d}
+.wide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wide::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(9,9,11,.55),rgba(9,9,11,.55))}
+.wide-content{position:relative;z-index:2;max-width:1000px;padding:0 6%}
+.wide h2{font-family:var(--font-display);font-size:clamp(38px,7vw,104px);font-weight:500;letter-spacing:-.07em;line-height:.98}
+
+/* ---------- Footer ---------- */
+.site-foot{background:var(--surface);padding:120px 6% 40px;position:relative}
+.fine{border-top:1px solid var(--line);padding-top:26px;margin-top:70px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--steel);font-size:12px}
+.foot-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:44px}
+
+/* ---------- Buttons ---------- */
+.btn-accent{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#09090B;font-weight:600;font-size:14px;letter-spacing:.04em;padding:17px 30px;border-radius:100px;transition:transform .35s cubic-bezier(.22,.61,.36,1),background .35s}
+.btn-accent:hover{transform:translateY(-2px);background:#d6ffb0}
+.btn-ghost{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(244,243,239,.35);color:var(--ivory);font-size:14px;letter-spacing:.04em;padding:17px 30px;border-radius:100px;transition:border-color .35s,color .35s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .site-nav{display:none}
+  .pill{display:none}
+  .burger{display:block}
+  .gallery{grid-template-columns:1fr}
+  .film:first-child{grid-column:auto;aspect-ratio:16/10}
+  .service{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:700px){
+  .hero-content{padding:0 6% calc(180px)}
+  .hero-bottom{flex-wrap:wrap;gap:14px}
+  .scroll-cue{display:none}
+  .section{padding:90px 6% 20px}
+  .section-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:44px}
+  .wide{min-height:64vh}
+}
+
+/* ---------- Reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .scene video{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-mark">atlasio<span>.</span></div></div>
+
+<header class="site-head" id="site-head">
+  <a class="logo" href="#home">atlasio<span>.</span></a>
+  <nav class="site-nav" id="site-nav">
+    <a href="#about">About</a>
+    <a href="#films">Showcase</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="pill" href="#films">Explore our world →</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="scene active"><video muted playsinline loop preload="none" fetchpriority="high" data-src="https://cdn.pixabay.com/video/2026/10/19/383541_large.mp4"></video></div>
+    <div class="scene"><video muted playsinline loop preload="none" data-src="https://cdn.pixabay.com/video/2026/11/02/386675_large.mp4"></video></div>
+    <div class="scene"><video muted playsinline loop preload="none" data-src="https://videos.pexels.com/video-files/30291439/12986197_2560_1440_30fps.mp4"></video></div>
+    <div class="scene"><video muted playsinline loop preload="none" data-src="https://cdn.pixabay.com/video/2026/08/04/368458_large.mp4"></video></div>
+    <div class="scene"><video muted playsinline loop preload="none" data-src="https://cdn.pixabay.com/video/2026/10/14/382582_large.mp4"></video></div>
+    <div class="shade"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow" id="chapter">01 / A new perspective</span>
+      <h1><span class="line">Beyond</span><span class="line"><em>boundaries.</em></span></h1>
+      <p>Designing the future through creativity and technology.</p>
+      <div class="hero-cta">
+        <a class="btn-accent" href="#about">Discover Atlasio</a>
+        <a class="btn-ghost" href="#films">Watch the film</a>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="steps" id="steps" aria-label="Hero scenes">
+        <button type="button" data-index="0" aria-current="true">01</button>
+        <button type="button" data-index="1">02</button>
+        <button type="button" data-index="2">03</button>
+        <button type="button" data-index="3">04</button>
+        <button type="button" data-index="4">05</button>
+      </div>
+      <div class="hero-controls">
+        <button class="ctl" id="motion-btn" type="button">Pause motion</button>
+        <div class="sound-group">
+          <select id="track" name="track" aria-label="Soundtrack">
+            <option value="cinematic" selected>Cinematic</option>
+            <option value="istanbul">Istanbul</option>
+            <option value="horror">Horror Suspense</option>
+            <option value="atmospheric">Atmospheric Tension</option>
+            <option value="dark">Dark Cinematic</option>
+          </select>
+          <button class="ctl" id="sound-btn" type="button">Sound off</button>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span class="scroll-dot"></span><span>Scroll</span></div>
+    </div>
+  </section>
+
+  <!-- ================= MANIFESTO ================= -->
+  <section class="section" id="about">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 / Our perspective</span>
+      <h2>The world is not a <em>collection</em> of separate things.</h2>
+    </div>
+    <div class="manifesto reveal">
+      <p class="manifesto-text">It is a landscape of <em>possibilities</em>, waiting to be connected.</p>
+      <p class="manifesto-note">Atlasio is an imagined independent studio working at the intersection of strategy, design and technology. We turn complexity into clarity and ideas into meaningful experiences.</p>
+    </div>
+  </section>
+
+  <!-- ================= FILMS ================= -->
+  <section class="section" id="films">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">02 / Moving perspectives</span>
+        <h2>Worlds in <em>motion.</em></h2>
+      </div>
+      <p class="section-sub">Five films. Five ways to see differently.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ================= EXPERTISE ================= -->
+  <section class="section" id="expertise">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 / Expertise</span>
+      <h2>Made for <em>tomorrow.</em></h2>
+    </div>
+    <div class="services">
+      <div class="service reveal">
+        <span class="service-num">01</span>
+        <h3>Strategy</h3>
+        <p>Finding direction through research, insight and clear positioning.</p>
+      </div>
+      <div class="service reveal">
+        <span class="service-num">02</span>
+        <h3>Design</h3>
+        <p>Building identities and digital experiences that feel distinctly human.</p>
+      </div>
+      <div class="service reveal">
+        <span class="service-num">03</span>
+        <h3>Technology</h3>
+        <p>Connecting creative ambition with thoughtful digital engineering.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WIDE ================= -->
+  <section class="wide" id="horizon">
+    <video muted playsinline loop preload="none" data-src="https://cdn.pixabay.com/video/2023/02/25/152174-802335605_large.mp4"></video>
+    <div class="wide-content">
+      <span class="eyebrow">04 / Looking forward</span>
+      <h2>Every horizon is a <em>beginning.</em></h2>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-foot" id="contact">
+  <div class="section-head reveal">
+    <span class="eyebrow">05 / The next chapter</span>
+    <h2>Let's see what's <em>next.</em></h2>
+  </div>
+  <div class="foot-cta">
+    <a class="btn-accent" href="mailto:hello@atlasio.studio">Start the project →</a>
+    <a class="btn-ghost" href="#home">Back to the beginning ↑</a>
+  </div>
+  <div class="fine">
+    <span>© 2026 Atlasio — Fictional design concept</span>
+    <a href="https://pixabay.com">Pixabay</a> · <a href="https://www.pexels.com">Pexels</a> · <a href="https://github.com/smyrna-pergamum/web-design-skills/">Web Design Skills Library</a>
+  </div>
+</footer>
+
+<!-- ================= FILM MODAL ================= -->
+<dialog id="film-modal">
+  <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+    <strong id="film-title">Atlasio Film</strong>
+    <button id="film-close" type="button" aria-label="Close film" style="font-size:28px;line-height:1;color:var(--ivory)">×</button>
+  </header>
+  <video id="film-player" controls playsinline></video>
+  <p id="film-missing" hidden>Local video is not installed. <a id="film-source" target="_blank" rel="noopener">Open original video →</a></p>
+</dialog>
+
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+"use strict";
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- Intro ---------------- */
+const introEl = document.getElementById('intro');
+if (reduced) { introEl.style.display = 'none'; }
+else { window.addEventListener('load', () => setTimeout(() => introEl.classList.add('done'), 2200)); }
+
+/* ---------------- Scenes / hero ---------------- */
+const scenes = [
+  { src: 'https://cdn.pixabay.com/video/2026/10/19/383541_large.mp4', chapter: '01 / A new perspective', title: 'Golden Horizon', note: 'A new perspective' },
+  { src: 'https://cdn.pixabay.com/video/2026/11/02/386675_large.mp4', chapter: '02 / Into the unknown', title: 'Into the Unknown', note: 'Clarity in complexity' },
+  { src: 'https://videos.pexels.com/video-files/30291439/12986197_2560_1440_30fps.mp4', chapter: '03 / The human perspective', title: 'Between Worlds', note: 'The human perspective' },
+  { src: 'https://cdn.pixabay.com/video/2026/08/04/368458_large.mp4', chapter: '04 / Beyond the night', title: 'Beyond the Night', note: 'Vision without limits' },
+  { src: 'https://cdn.pixabay.com/video/2026/10/14/382582_large.mp4', chapter: '05 / A new beginning', title: 'A New Beginning', note: 'The light ahead' }
+];
+const sceneEls = Array.from(document.querySelectorAll('.scene'));
+const steps = Array.from(document.querySelectorAll('.steps button'));
+const chapterEl = document.getElementById('chapter');
+let index = 0;
+let paused = reduced;
+let timer = null;
+
+function playVideo(v){ if(!v || paused) { return; } return v.play().catch(()=>{}); }
+function pauseVideo(v){ if(!v) { return; } v.pause(); }
+
+function showScene(i){
+  index = i;
+  sceneEls.forEach((s, j) => {
+    const v = s.querySelector('video');
+    s.classList.toggle('active', i === j);
+    if (steps[j]) { steps[j].setAttribute('aria-current', i === j ? 'true' : 'false'); }
+    if (i === j) { if (!v.getAttribute('src')) { v.src = scenes[j].src; } playVideo(v); }
+    else { pauseVideo(v); }
+  });
+  chapterEl.textContent = scenes[i].chapter;
+}
+
+function schedule(){ clearInterval(timer); if (!paused && !reduced) { timer = setInterval(() => showScene((index + 1) % scenes.length), 9000); } }
+function goToScene(i){ paused = false; showScene(i); schedule(); }
+
+steps.forEach((b, j) => { b.addEventListener('click', () => goToScene(j)); });
+
+const motionBtn = document.getElementById('motion-btn');
+function motionLabel(){ motionBtn.textContent = paused ? 'Resume motion' : 'Pause motion'; }
+motionBtn.addEventListener('click', () => {
+  paused = !paused;
+  motionLabel();
+  if (!paused) { showScene(index); schedule(); }
+  else { sceneEls.forEach(s => pauseVideo(s.querySelector('video'))); clearInterval(timer); }
+});
+motionLabel();
+
+showScene(0);
+schedule();
+
+const heroEl = document.getElementById('home');
+const heroIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { showScene(index); } else { sceneEls.forEach(s => pauseVideo(s.querySelector('video'))); } });
+}, { threshold: 0.1 });
+heroIO.observe(heroEl);
+
+/* ---------------- Sound / soundtrack ---------------- */
+const audio = document.getElementById('audio');
+const soundBtn = document.getElementById('sound-btn');
+const trackSelect = document.getElementById('track');
+const tracks = {
+  cinematic: { label: 'Cinematic', src: 'https://cdn.pixabay.com/download/audio/2026/10/07/audio_e3e6a92296.mp3?filename=nastelbom-cinematic-cinematic-background-617074.mp3', page: 'https://pixabay.com/music/adventure-cinematic-cinematic-background-617074/' },
+  istanbul: { label: 'Istanbul', src: 'https://cdn.pixabay.com/download/audio/2026/09/28/audio_248c1261b4.mp3?filename=lnplusmusic-turkish-turkey-istanbul-611931.mp3', page: 'https://pixabay.com/music/world-turkish-turkey-istanbul-611931/' },
+  horror: { label: 'Horror Suspense', src: 'https://cdn.pixabay.com/download/audio/2026/11/11/audio_25bc979952.mp3?filename=sub_clair-horror-suspense-635210.mp3', page: 'https://pixabay.com/music/horror-scene-horror-suspense-635210/' },
+  atmospheric: { label: 'Atmospheric Tension', src: 'https://cdn.pixabay.com/download/audio/2026/06/27/audio_bc1dd459a7.mp3?filename=sigmaeffect-atmospheric-tension-amp-giant-braam-drop-558464.mp3', page: 'https://pixabay.com/music/eylem-atmospheric-tension-amp-giant-braam-drop-558464/' },
+  dark: { label: 'Dark Cinematic', src: 'https://cdn.pixabay.com/download/audio/2026/01/11/audio_abc0564db6.mp3?filename=sigmaeffect-dark-cinematic-atmospheric-trailer-464379.mp3', page: 'https://pixabay.com/music/elektronik-dark-cinematic-atmospheric-trailer-464379/' }
+};
+let soundOn = false;
+
+function startTrack(){
+  const t = tracks[trackSelect.value] || tracks.cinematic;
+  audio.src = t.src;
+  audio.loop = true;
+  audio.volume = 0.35;
+  soundOn = true;
+  soundBtn.textContent = 'Sound on';
+  return audio.play().then(() => true).catch(() => { soundOn = false; soundBtn.textContent = 'Sound off'; return false; });
+}
+soundBtn.addEventListener('click', () => {
+  if (soundOn) { audio.pause(); soundOn = false; soundBtn.textContent = 'Sound off'; }
+  else { startTrack(); }
+});
+trackSelect.addEventListener('change', () => { if (soundOn) { startTrack(); } });
+
+/* ---------------- Films / gallery ---------------- */
+const films = [
+  { title: 'Golden Horizon', chapter: '01 / A new perspective', note: 'A new perspective', src: 'https://cdn.pixabay.com/video/2026/10/19/383541_large.mp4', page: 'https://pixabay.com/videos/sunset-golden-hour-golden-light-383541/' },
+  { title: 'Into the Unknown', chapter: '02 / Into the unknown', note: 'Clarity in complexity', src: 'https://cdn.pixabay.com/video/2026/11/02/386675_large.mp4', page: 'https://pixabay.com/videos/fog-mist-forest-foggy-forest-386675/' },
+  { title: 'Between Worlds', chapter: '03 / The human perspective', note: 'The human perspective', src: 'https://videos.pexels.com/video-files/30291439/12986197_2560_1440_30fps.mp4', page: 'https://www.pexels.com/de-de/video/mystische-silhouette-des-menschen-am-meer-30291439/' },
+  { title: 'Beyond the Night', chapter: '04 / Beyond the night', note: 'Vision without limits', src: 'https://cdn.pixabay.com/video/2026/08/04/368458_large.mp4', page: 'https://pixabay.com/videos/night-view-mountains-kii-mountains-368458/' },
+  { title: 'A New Beginning', chapter: '05 / A new beginning', note: 'The light ahead', src: 'https://cdn.pixabay.com/video/2026/10/14/382582_large.mp4', page: 'https://pixabay.com/videos/netherlands-sun-rays-misty-forest-382582/' }
+];
+const gallery = document.getElementById('gallery');
+const filmModal = document.getElementById('film-modal');
+const filmPlayer = document.getElementById('film-player');
+const filmMissing = document.getElementById('film-missing');
+const filmSource = document.getElementById('film-source');
+const filmClose = document.getElementById('film-close');
+
+function buildFilm(f){
+  const b = document.createElement('button');
+  b.className = 'film';
+  b.type = 'button';
+  const v = document.createElement('video');
+  v.muted = true; v.playsInline = true; v.loop = true; v.preload = 'none'; v.dataset.src = f.src;
+  const info = document.createElement('span');
+  info.className = 'info';
+  const t = document.createElement('span');
+  t.innerHTML = '<small>' + f.chapter + '</small><strong>' + f.title + '</strong>';
+  const play = document.createElement('span');
+  play.className = 'play';
+  play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>';
+  info.appendChild(t); info.appendChild(play);
+  b.appendChild(v); b.appendChild(info);
+  b.addEventListener('click', () => openFilm(f));
+  b.addEventListener('mouseenter', () => { const v = b.querySelector('video'); if (!v.src) { v.src = f.src; } v.play().catch(()=>{}); });
+  b.addEventListener('mouseleave', () => { const v = b.querySelector('video'); v.pause(); });
+  return b;
+}
+films.forEach(f => gallery.appendChild(buildFilm(f)));
+
+function openFilm(f){
+  document.getElementById('film-title').textContent = f.title;
+  filmSource.href = f.page;
+  filmMissing.hidden = true;
+  filmPlayer.src = f.src;
+  filmModal.showModal();
+  filmPlayer.play().catch(() => { filmMissing.hidden = false; });
+}
+filmClose.addEventListener('click', () => filmModal.close());
+filmModal.addEventListener('close', () => { filmPlayer.pause(); filmPlayer.removeAttribute('src'); filmPlayer.load(); });
+
+const videoIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { playVideo(e.target); } else { pauseVideo(e.target); } });
+}, { threshold: 0.35 });
+document.querySelectorAll('.film video, .wide video').forEach(v => {
+  if (!v.src) { v.src = v.dataset.src; }
+  videoIO.observe(v);
+});
+
+/* ---------------- Header / nav / reveal ---------------- */
+const head = document.getElementById('site-head');
+const burger = document.getElementById('burger');
+const nav = document.getElementById('site-nav');
+function onScroll(){ head.classList.toggle('scrolled', window.scrollY > 40); }
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+burger.addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', String(open));
+});
+nav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.body.classList.remove('menu-open');
+    burger.setAttribute('aria-expanded', 'false');
+  });
+});
+
+const revealIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealIO.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+</script>
+</body>
+</html>

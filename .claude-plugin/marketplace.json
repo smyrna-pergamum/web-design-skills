@@ -205,6 +205,15 @@
       "skills": [
         "./skills/reeded-glass-desktop"
       ]
+    },
+    {
+      "name": "atlasio-cinematic-studio",
+      "description": "Cinematic one-page websites for independent strategy, design and technology studios: Obsidian canvas with lime accent, full-viewport five-scene film cycle with crossfade, intro mark, manifesto, film gallery, sound and motion controls, as one standalone HTML file.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/atlasio-cinematic-studio"
+      ]
     }
   ]
 }
