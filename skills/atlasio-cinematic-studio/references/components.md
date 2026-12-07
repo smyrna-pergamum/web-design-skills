@@ -102,21 +102,73 @@ motionBtn.addEventListener('click', () => {
 
 ## Sound and soundtrack
 
+Compact controls sit at the right edge of the hero. Previous/next cycle through the playlist, preserving the sound toggle. A finished track advances automatically; sound starts only after the visitor enables it.
+
 ```html
-<audio id="audio" loop preload="none"></audio>
-<select id="track"><option value="cinematic" selected>Cinematic</option><option value="tension">Atmospheric Tension</option></select>
-<button id="sound-btn">Sound off</button>
+<audio id="audio" preload="none"></audio>
+<div class="sound-group" role="group" aria-label="Soundtrack controls">
+          <div class="track-info" aria-live="polite" aria-atomic="true">
+            <span class="track-count" id="track-count">01 / 05</span>
+            <span id="track-name">Cinematic</span>
+          </div>
+          <button class="sound-icon" id="track-prev" type="button" aria-label="Previous soundtrack" title="Previous soundtrack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button>
+          <button class="sound-icon" id="sound-btn" type="button" aria-label="Enable sound" aria-pressed="false" title="Enable sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="sound-waves" d="M15 8a6 6 0 010 8m3-11a10 10 0 010 14"/><path class="sound-slash" d="M16 9l5 6m0-6l-5 6"/></svg></button>
+          <button class="sound-icon" id="track-next" type="button" aria-label="Next soundtrack" title="Next soundtrack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+        </div>
 ```
 
 ```js
+const audio = document.getElementById('audio');
+const soundBtn = document.getElementById('sound-btn');
+const trackName = document.getElementById('track-name');
+const trackCount = document.getElementById('track-count');
 const tracks = {
-  cinematic: { src:'https://cdn.pixabay.com/download/audio/2026/10/07/audio_e3e6a92296.mp3?filename=nastelbom-cinematic-cinematic-background-617074.mp3' },
-  tension:   { src:'https://cdn.pixabay.com/download/audio/2026/06/27/audio_bc1dd459a7.mp3?filename=sigmaeffect-atmospheric-tension-amp-giant-braam-drop-558464.mp3' }
+  cinematic: { label: 'Cinematic', src: 'https://cdn.pixabay.com/download/audio/2026/10/07/audio_e3e6a92296.mp3?filename=nastelbom-cinematic-cinematic-background-617074.mp3', page: 'https://pixabay.com/music/adventure-cinematic-cinematic-background-617074/' },
+  istanbul: { label: 'Istanbul', src: 'https://cdn.pixabay.com/download/audio/2026/09/28/audio_248c1261b4.mp3?filename=lnplusmusic-turkish-turkey-istanbul-611931.mp3', page: 'https://pixabay.com/music/world-turkish-turkey-istanbul-611931/' },
+  horror: { label: 'Horror Suspense', src: 'https://cdn.pixabay.com/download/audio/2026/11/11/audio_25bc979952.mp3?filename=sub_clair-horror-suspense-635210.mp3', page: 'https://pixabay.com/music/horror-scene-horror-suspense-635210/' },
+  atmospheric: { label: 'Atmospheric Tension', src: 'https://cdn.pixabay.com/download/audio/2026/06/27/audio_bc1dd459a7.mp3?filename=sigmaeffect-atmospheric-tension-amp-giant-braam-drop-558464.mp3', page: 'https://pixabay.com/music/eylem-atmospheric-tension-amp-giant-braam-drop-558464/' },
+  dark: { label: 'Dark Cinematic', src: 'https://cdn.pixabay.com/download/audio/2026/01/11/audio_abc0564db6.mp3?filename=sigmaeffect-dark-cinematic-atmospheric-trailer-464379.mp3', page: 'https://pixabay.com/music/elektronik-dark-cinematic-atmospheric-trailer-464379/' }
 };
+const trackKeys = Object.keys(tracks);
+let trackIndex = 0;
+let soundOn = false;
+let playRequest = 0;
+
+function updateSoundControls(){
+  const track = tracks[trackKeys[trackIndex]];
+  trackName.textContent = track.label;
+  trackCount.textContent = String(trackIndex + 1).padStart(2, '0') + ' / ' + String(trackKeys.length).padStart(2, '0');
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.setAttribute('aria-label', soundOn ? 'Mute sound' : 'Enable sound');
+  soundBtn.title = soundOn ? 'Mute sound' : 'Enable sound';
+}
+function startTrack(){
+  const request = ++playRequest;
+  const track = tracks[trackKeys[trackIndex]];
+  if (audio.getAttribute('src') !== track.src) { audio.src = track.src; }
+  audio.volume = 0.35;
+  soundOn = true;
+  updateSoundControls();
+  return audio.play().catch(() => {
+    if (request === playRequest) { soundOn = false; updateSoundControls(); }
+  });
+}
+function changeTrack(direction){
+  ++playRequest;
+  audio.pause();
+  trackIndex = (trackIndex + direction + trackKeys.length) % trackKeys.length;
+  audio.src = tracks[trackKeys[trackIndex]].src;
+  updateSoundControls();
+  if (soundOn) { startTrack(); }
+}
 soundBtn.addEventListener('click', () => {
-  if (soundOn) { audio.pause(); soundOn = false; soundBtn.textContent = 'Sound off'; }
-  else { const t = tracks[trackSelect.value]; audio.src = t.src; audio.loop = true; audio.volume = 0.35; soundOn = true; soundBtn.textContent = 'Sound on'; audio.play().catch(() => { soundOn = false; soundBtn.textContent = 'Sound off'; }); }
+  if (soundOn) { ++playRequest; audio.pause(); soundOn = false; updateSoundControls(); }
+  else { startTrack(); }
 });
+document.getElementById('track-prev').addEventListener('click', () => changeTrack(-1));
+document.getElementById('track-next').addEventListener('click', () => changeTrack(1));
+audio.addEventListener('ended', () => { if (soundOn) { changeTrack(1); } });
+updateSoundControls();
 ```
 
 ## Film gallery + modal

@@ -30,7 +30,7 @@ golden hour, fog, silhouette, night, light — before landing on the idea that t
 |---|---|
 | Canvas | Obsidian `#09090B`, Graphite `#202024`, Steel `#777777`, Ivory `#F4F3EF`, Accent Lime `#C3FF38`. Dark-first; ivory text only on lit sections; accent reserved for one emphasized word and one action at a time. |
 | Type | Display: Space Grotesk (weight 500, tight `-0.07em`), italic Sora for the single accent word (`#C3FF38`); body: Inter / Manrope. |
-| Hero | Full-viewport `<video>` layers with a dark gradient overlay, giant headline with an italic accent line, one-line lead, two CTAs, scene dots, motion control and soundtrack picker at the bottom. |
+| Hero | Full-viewport `<video>` layers with a dark gradient overlay, giant headline with an italic accent line, one-line lead, two CTAs, scene dots, motion control and compact previous / sound / next soundtrack controls at the bottom right. |
 | Intro | Fixed overlay, Obsidian background, "atlasio." mark in accent, mark animation, fade out. |
 | Sections | Light/ivory moments are rare; the page stays dark and lets type and video carry the emotion. |
 
@@ -55,8 +55,9 @@ golden hour, fog, silhouette, night, light — before landing on the idea that t
   override. `paused` flag blocks playback (pause control); choosing a scene by dot resets it.
 - **Intro**: opacity transition on `.intro.done`; hidden with `visibility` when done; reduced-motion skips it.
 - **Reveal**: `.reveal` + IntersectionObserver adds `.visible`; reduced motion forces visible.
-- **Sound**: one `<audio loop>`; select (cinematic / tension / …) sets `src`, volume 0.35; toggle button; track change
-  restarts only when on. Autoplay is user-gated — keep the toggle honest.
+- **Sound**: one `<audio>` playlist at volume 0.35; compact previous / sound / next controls at the bottom right.
+  Track changes preserve the sound toggle; finishing a track advances to the next, wrapping after the last.
+  Autoplay is user-gated — keep the toggle honest.
 - **Hover preview**: gallery tiles play their video on `mouseenter`, pause on `mouseleave`; modal uses `showModal()` and
   closes via close button + `close` event.
 - **Wide section**: background video played through IntersectionObserver.

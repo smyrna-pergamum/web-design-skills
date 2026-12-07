@@ -84,13 +84,23 @@ body.menu-open .site-nav a{color:var(--accent)}
 .steps{display:flex;gap:12px}
 .steps button{width:46px;height:26px;position:relative;border-bottom:2px solid rgba(244,243,239,.25);color:var(--steel);font-size:11px;letter-spacing:.12em;padding-bottom:3px;transition:color .3s,border-color .3s}
 .steps button[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-.hero-controls{display:flex;align-items:center;gap:12px}
+.hero-controls{display:flex;align-items:center;gap:20px;margin-left:auto}
 .ctl{border:1px solid rgba(244,243,239,.3);border-radius:100px;padding:11px 18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory);transition:border-color .3s,color .3s;font-family:var(--font-body)}
 .ctl:hover{border-color:var(--accent);color:var(--accent)}
-.sound-group{display:flex;align-items:center;gap:10px}
-#track{background:#121216;border:1px solid rgba(244,243,239,.25);color:var(--ivory);border-radius:100px;padding:11px 16px;font-size:12px;letter-spacing:.06em;font-family:var(--font-body);cursor:pointer}
-#track option{background:#121216;color:var(--ivory)}
-.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--steel);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.hero-controls .ctl{border:0;border-radius:0;padding:8px 0;color:var(--steel);font-size:10px;letter-spacing:.1em}
+.hero-controls .ctl:hover{color:var(--ivory)}
+.sound-group{display:flex;align-items:center;gap:4px}
+.track-info{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-right:10px}
+.track-count{font-size:9px;letter-spacing:.18em;color:var(--steel)}
+#track-name{font-size:11px;letter-spacing:.02em;line-height:1.4;color:rgba(244,243,239,.8);max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sound-icon{display:grid;place-items:center;width:32px;height:36px;padding:0;color:var(--steel);transition:color .25s}
+.sound-icon:hover{color:var(--ivory)}
+.sound-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#sound-btn[aria-pressed="true"]{color:var(--accent)}
+#sound-btn .sound-waves{display:none}
+#sound-btn[aria-pressed="true"] .sound-waves{display:block}
+#sound-btn[aria-pressed="true"] .sound-slash{display:none}
+.scroll-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--steel);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
 .scroll-cue .scroll-dot{width:1px;height:44px;background:rgba(244,243,239,.2);position:relative;overflow:hidden}
 .scroll-cue .scroll-dot::after{content:'';position:absolute;top:-40%;left:0;width:100%;height:40%;background:var(--accent);animation:scrollHint 2.2s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes scrollHint{0%{top:-40%}55%{top:110%}100%{top:110%}}
@@ -171,6 +181,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 @media(max-width:700px){
   .hero-content{padding:0 6% calc(180px)}
   .hero-bottom{flex-wrap:wrap;gap:14px}
+  .hero-controls{gap:16px;justify-content:flex-end;width:100%}
   .scroll-cue{display:none}
   .section{padding:90px 6% 20px}
   .section-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:44px}
@@ -231,15 +242,14 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
       </div>
       <div class="hero-controls">
         <button class="ctl" id="motion-btn" type="button">Pause motion</button>
-        <div class="sound-group">
-          <select id="track" name="track" aria-label="Soundtrack">
-            <option value="cinematic" selected>Cinematic</option>
-            <option value="istanbul">Istanbul</option>
-            <option value="horror">Horror Suspense</option>
-            <option value="atmospheric">Atmospheric Tension</option>
-            <option value="dark">Dark Cinematic</option>
-          </select>
-          <button class="ctl" id="sound-btn" type="button">Sound off</button>
+        <div class="sound-group" role="group" aria-label="Soundtrack controls">
+          <div class="track-info" aria-live="polite" aria-atomic="true">
+            <span class="track-count" id="track-count">01 / 05</span>
+            <span id="track-name">Cinematic</span>
+          </div>
+          <button class="sound-icon" id="track-prev" type="button" aria-label="Previous soundtrack" title="Previous soundtrack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button>
+          <button class="sound-icon" id="sound-btn" type="button" aria-label="Enable sound" aria-pressed="false" title="Enable sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="sound-waves" d="M15 8a6 6 0 010 8m3-11a10 10 0 010 14"/><path class="sound-slash" d="M16 9l5 6m0-6l-5 6"/></svg></button>
+          <button class="sound-icon" id="track-next" type="button" aria-label="Next soundtrack" title="Next soundtrack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
         </div>
       </div>
       <div class="scroll-cue" aria-hidden="true"><span class="scroll-dot"></span><span>Scroll</span></div>
@@ -331,7 +341,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
   <p id="film-missing" hidden>Local video is not installed. <a id="film-source" target="_blank" rel="noopener">Open original video →</a></p>
 </dialog>
 
-<audio id="audio" loop preload="none"></audio>
+<audio id="audio" preload="none"></audio>
 
 <script>
 "use strict";
@@ -399,7 +409,8 @@ heroIO.observe(heroEl);
 /* ---------------- Sound / soundtrack ---------------- */
 const audio = document.getElementById('audio');
 const soundBtn = document.getElementById('sound-btn');
-const trackSelect = document.getElementById('track');
+const trackName = document.getElementById('track-name');
+const trackCount = document.getElementById('track-count');
 const tracks = {
   cinematic: { label: 'Cinematic', src: 'https://cdn.pixabay.com/download/audio/2026/10/07/audio_e3e6a92296.mp3?filename=nastelbom-cinematic-cinematic-background-617074.mp3', page: 'https://pixabay.com/music/adventure-cinematic-cinematic-background-617074/' },
   istanbul: { label: 'Istanbul', src: 'https://cdn.pixabay.com/download/audio/2026/09/28/audio_248c1261b4.mp3?filename=lnplusmusic-turkish-turkey-istanbul-611931.mp3', page: 'https://pixabay.com/music/world-turkish-turkey-istanbul-611931/' },
@@ -407,22 +418,46 @@ const tracks = {
   atmospheric: { label: 'Atmospheric Tension', src: 'https://cdn.pixabay.com/download/audio/2026/06/27/audio_bc1dd459a7.mp3?filename=sigmaeffect-atmospheric-tension-amp-giant-braam-drop-558464.mp3', page: 'https://pixabay.com/music/eylem-atmospheric-tension-amp-giant-braam-drop-558464/' },
   dark: { label: 'Dark Cinematic', src: 'https://cdn.pixabay.com/download/audio/2026/01/11/audio_abc0564db6.mp3?filename=sigmaeffect-dark-cinematic-atmospheric-trailer-464379.mp3', page: 'https://pixabay.com/music/elektronik-dark-cinematic-atmospheric-trailer-464379/' }
 };
+const trackKeys = Object.keys(tracks);
+let trackIndex = 0;
 let soundOn = false;
+let playRequest = 0;
 
+function updateSoundControls(){
+  const track = tracks[trackKeys[trackIndex]];
+  trackName.textContent = track.label;
+  trackCount.textContent = String(trackIndex + 1).padStart(2, '0') + ' / ' + String(trackKeys.length).padStart(2, '0');
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.setAttribute('aria-label', soundOn ? 'Mute sound' : 'Enable sound');
+  soundBtn.title = soundOn ? 'Mute sound' : 'Enable sound';
+}
 function startTrack(){
-  const t = tracks[trackSelect.value] || tracks.cinematic;
-  audio.src = t.src;
-  audio.loop = true;
+  const request = ++playRequest;
+  const track = tracks[trackKeys[trackIndex]];
+  if (audio.getAttribute('src') !== track.src) { audio.src = track.src; }
   audio.volume = 0.35;
   soundOn = true;
-  soundBtn.textContent = 'Sound on';
-  return audio.play().then(() => true).catch(() => { soundOn = false; soundBtn.textContent = 'Sound off'; return false; });
+  updateSoundControls();
+  return audio.play().catch(() => {
+    if (request === playRequest) { soundOn = false; updateSoundControls(); }
+  });
+}
+function changeTrack(direction){
+  ++playRequest;
+  audio.pause();
+  trackIndex = (trackIndex + direction + trackKeys.length) % trackKeys.length;
+  audio.src = tracks[trackKeys[trackIndex]].src;
+  updateSoundControls();
+  if (soundOn) { startTrack(); }
 }
 soundBtn.addEventListener('click', () => {
-  if (soundOn) { audio.pause(); soundOn = false; soundBtn.textContent = 'Sound off'; }
+  if (soundOn) { ++playRequest; audio.pause(); soundOn = false; updateSoundControls(); }
   else { startTrack(); }
 });
-trackSelect.addEventListener('change', () => { if (soundOn) { startTrack(); } });
+document.getElementById('track-prev').addEventListener('click', () => changeTrack(-1));
+document.getElementById('track-next').addEventListener('click', () => changeTrack(1));
+audio.addEventListener('ended', () => { if (soundOn) { changeTrack(1); } });
+updateSoundControls();
 
 /* ---------------- Films / gallery ---------------- */
 const films = [
