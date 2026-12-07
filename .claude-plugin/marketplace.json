@@ -214,6 +214,15 @@
       "skills": [
         "./skills/atlasio-cinematic-studio"
       ]
+    },
+    {
+      "name": "chalkboard-kitchen",
+      "description": "Chalkboard restaurant one-pagers with giant hand lettering, torn paper, pointer-reactive food, a menu, ingredient dialogs and opt-in music. Atlasio, EN/DE/TR.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/chalkboard-kitchen"
+      ]
     }
   ]
 }
