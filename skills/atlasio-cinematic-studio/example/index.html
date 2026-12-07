@@ -64,9 +64,9 @@ body.menu-open .site-nav a{color:var(--accent)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0b0d0c}
-.scene{position:absolute;inset:0;overflow:hidden;background:#0b0d0c}
-.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
-.scene.active video{opacity:1}
+.scene{position:absolute;inset:0;overflow:hidden;background:#0b0d0c;opacity:0;transition:opacity 1.8s ease}
+.scene.active{opacity:1}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scene:nth-child(1){background:linear-gradient(165deg,#241a12 0%,#171008 45%,#09090b 100%)}
 .scene:nth-child(2){background:linear-gradient(120deg,#111a15 0%,#0a100d 60%,#09090b)}
 .scene:nth-child(3){background:linear-gradient(180deg,#0c1318 0%,#09090b)}

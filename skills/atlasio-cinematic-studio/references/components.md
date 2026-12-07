@@ -44,9 +44,9 @@ else window.addEventListener('load', () => setTimeout(() => introEl.classList.ad
 ```
 
 ```css
-.scene{position:absolute;inset:0;overflow:hidden;background:#0b0d0c}
-.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
-.scene.active video{opacity:1}
+.scene{position:absolute;inset:0;overflow:hidden;background:#0b0d0c;opacity:0;transition:opacity 1.8s ease}
+.scene.active{opacity:1}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 ```
 
 ```js
