@@ -223,6 +223,15 @@
       "skills": [
         "./skills/chalkboard-kitchen"
       ]
+    },
+    {
+      "name": "fluid-ink-launch",
+      "description": "Bold experimental launch pages: huge grotesque type, bright pills, a rainbow fluid-ink cursor that splashes with sound, a shakeable snow-globe hero, GSAP pinned steps and counters. STOWAWAY, EN.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/fluid-ink-launch"
+      ]
     }
   ]
 }
