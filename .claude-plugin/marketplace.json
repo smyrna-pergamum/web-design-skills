@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "A library of web design skills for AI coding agents: each one teaches a complete visual style, with a reference site, screenshots and copy-ready components.",
-    "version": "1.10.0"
+    "version": "1.11.0"
   },
   "plugins": [
     {
@@ -231,6 +231,15 @@
       "strict": false,
       "skills": [
         "./skills/fluid-ink-launch"
+      ]
+    },
+    {
+      "name": "antiquarian-drift-editorial",
+      "description": "Experimental editorial sites for rare-book dealers, archives and collections: old paper, burgundy and brass, a tilted 3D drift wall of photos, a scrubbed bento gallery that opens into one photo, a catalogue loupe and a pinned horizontal timeline, in EN/DE/TR.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/antiquarian-drift-editorial"
       ]
     }
   ]
